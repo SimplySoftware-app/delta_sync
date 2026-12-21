@@ -4,7 +4,7 @@ Findings from a docs refresh (2026-10-19), each verified in the repo. Delete ent
 
 ## Should fix
 
-1. **The landing has no CI check before deploy** — `.github/workflows/ci.yml` runs only Rust and Android jobs; `deploy.yml` builds and ships the landing on every push to `main`, including docs-only pushes (no `paths` filter).
+1. **The landing has no Next.js build in CI before deploy** — `.github/workflows/ci.yml` now lints and typechecks the landing, but `deploy.yml` still builds and ships it on every push to `main`, including docs-only pushes (no `paths` filter).
 
 ## Worth a look
 

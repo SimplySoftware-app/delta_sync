@@ -181,7 +181,8 @@ const en: Dictionary = {
       },
     ],
     limitsTitle: "Honest limits",
-    limitsIntro: "The check is real for manifests this authority signed. Current limits:",
+    limitsIntro:
+      "The check is real for manifests this authority signed. Current limits:",
     limits: [
       "Photos only: the apps capture a JPEG, not video.",
       "Locally (test mode) App Attest and Play Integrity are not verified; the response says so.",

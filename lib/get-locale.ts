@@ -1,7 +1,7 @@
-import { cache } from "react"
 import { cookies, headers } from "next/headers"
+import { cache } from "react"
 
-import { resolveLocale, type Locale, LOCALE_COOKIE } from "@/lib/locale"
+import { LOCALE_COOKIE, type Locale, resolveLocale } from "@/lib/locale"
 
 export const getLocale = cache(async (): Promise<Locale> => {
   const cookieStore = await cookies()
