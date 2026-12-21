@@ -10,8 +10,13 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { links, type ChromeCopy, type HomeCopy } from "@/lib/copy"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { type ChromeCopy, type HomeCopy, links } from "@/lib/copy"
 
 const pillarIcons = [ShieldCheck, BadgeCheck, ScanSearch] as const
 const packageIcons = [Server, Smartphone, TabletSmartphone] as const
@@ -52,13 +57,23 @@ export function HomePage({
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Button asChild>
-            <a href={links.verify} data-umami-event="cta_verify" target="_blank" rel="noopener noreferrer">
+            <a
+              href={links.verify}
+              data-umami-event="cta_verify"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {copy.cta}
               {newTab}
             </a>
           </Button>
           <Button asChild variant="outline">
-            <a href={links.repo} data-umami-event="cta_github" target="_blank" rel="noopener noreferrer">
+            <a
+              href={links.repo}
+              data-umami-event="cta_github"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {copy.secondaryCta}
               {newTab}
             </a>

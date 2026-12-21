@@ -1,5 +1,5 @@
 import { Separator } from "@/components/ui/separator"
-import { links, type ChromeCopy } from "@/lib/copy"
+import { type ChromeCopy, links } from "@/lib/copy"
 
 export function SiteFooter({ copy }: { copy: ChromeCopy }) {
   return (

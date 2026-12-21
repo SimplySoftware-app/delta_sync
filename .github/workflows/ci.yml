@@ -40,6 +40,23 @@ jobs:
               - 'rust-toolchain.toml'
               - '.github/workflows/ci.yml'
 
+  landing:
+    name: Landing lint and typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.0"
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Lint
+        run: bun run lint
+      - name: Typecheck
+        run: bun run typecheck
+
   server:
     name: Server tests
     runs-on: ubuntu-latest
@@ -94,13 +111,14 @@ jobs:
   # failure, cancellation, or a missing result does not.
   ci-ok:
     name: ci-ok
-    needs: [changes, server, android]
+    needs: [changes, landing, server, android]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Check needed jobs
         env:
           CHANGES: ${{ needs.changes.result }}
+          LANDING: ${{ needs.landing.result }}
           SERVER: ${{ needs.server.result }}
           ANDROID: ${{ needs.android.result }}
         run: |
@@ -108,6 +126,7 @@ jobs:
           fail=0
           for item in \
             "changes:${CHANGES}" \
+            "landing:${LANDING}" \
             "server:${SERVER}" \
             "android:${ANDROID}"
           do

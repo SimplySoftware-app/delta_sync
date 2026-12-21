@@ -56,10 +56,18 @@ export default async function RootLayout({
   const { chrome } = getCopy(locale)
 
   return (
-    <html lang={locale} className="h-full scroll-smooth" suppressHydrationWarning>
+    <html
+      lang={locale}
+      className="h-full scroll-smooth"
+      suppressHydrationWarning
+    >
       <head>
         {UMAMI_WEBSITE_ID && (
-          <script defer src={UMAMI_SCRIPT_URL} data-website-id={UMAMI_WEBSITE_ID} />
+          <script
+            defer
+            src={UMAMI_SCRIPT_URL}
+            data-website-id={UMAMI_WEBSITE_ID}
+          />
         )}
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">

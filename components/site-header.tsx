@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useSyncExternalStore } from "react"
+import { Languages, Menu, Monitor, Moon, Sun, SunMoon } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Languages, Menu, Monitor, Moon, Sun, SunMoon } from "lucide-react"
 import { useTheme } from "next-themes"
+import { useState, useSyncExternalStore } from "react"
 
 import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
@@ -65,10 +65,7 @@ function ThemeToggle({ copy }: { copy: ChromeCopy }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup
-          value={selected}
-          onValueChange={setTheme}
-        >
+        <DropdownMenuRadioGroup value={selected} onValueChange={setTheme}>
           {THEMES.map((value) => {
             const Icon = icons[value]
             return (

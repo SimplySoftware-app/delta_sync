@@ -1,6 +1,6 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
 
-import { pageUrl } from "@/lib/copy";
+import { pageUrl } from "@/lib/copy"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -14,5 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-  ];
+  ]
 }

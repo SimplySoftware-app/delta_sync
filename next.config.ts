@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 // Not a static export: the root layout reads the locale cookie and the
 // Accept-Language header per request (lib/get-locale.ts), so every route is
@@ -12,12 +12,16 @@ const nextConfig: NextConfig = {
   // next.config.ts at runtime (the config is inlined in server.js). Keep their
   // 50 MB of native and compiler files out of the traced output.
   outputFileTracingExcludes: {
-    "*": ["node_modules/@img/**", "node_modules/sharp/**", "node_modules/typescript/**"],
+    "*": [
+      "node_modules/@img/**",
+      "node_modules/sharp/**",
+      "node_modules/typescript/**",
+    ],
   },
   experimental: {
     // `next upgrade --agent` with no type applies security patches only.
     agentUpgrade: "security",
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig
