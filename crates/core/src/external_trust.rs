@@ -2223,7 +2223,12 @@ mod tests {
     #[test]
     fn vendored_store_loads_every_anchor() {
         let store = TrustStore::vendored().expect("vendored store");
-        assert_eq!(store.anchors.len(), 30);
+        // The weekly update changes how many anchors there are, so check that none
+        // of the listed certificates is dropped instead of pinning a count.
+        let pem = std::str::from_utf8(TRUST_LIST_PEM).expect("PEM list is text");
+        let listed = pem.matches("-----BEGIN CERTIFICATE-----").count();
+        assert!(listed > 0);
+        assert_eq!(store.anchors.len(), listed);
         for anchor in &store.anchors {
             assert!(!anchor.te_name.is_empty());
             let (rest, cert) = X509Certificate::from_der(&anchor.der).expect("anchor parses");
