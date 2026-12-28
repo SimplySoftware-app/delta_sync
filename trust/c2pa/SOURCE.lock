@@ -1,7 +1,7 @@
 # Generado por scripts/update-c2pa-trust.py. No editar a mano.
 repo = "c2pa-org/conformance-public"
-commit = "a17e377ed0c52887191de2b740602c6e0e585687"
-fetched_at = "2026-12-28T11:50:08Z"
+commit = "a3cb4e3e66eba36939b3f44085090f569fc0a75c"
+fetched_at = "2026-12-28T15:11:54Z"
 
 [[file]]
 name = "C2PA-TRUST-LIST.json"
@@ -21,4 +21,4 @@ sha256 = "619fc492f0784279d4b13894fadba0ff3c37b734e3d80e28e84774acd332b938"
 [[file]]
 name = "conforming-products-list.json"
 source = "conforming-products/conforming-products-list.json"
-sha256 = "586e5d88360ea4ae9f235484950170fbd84850d2518ef84ac9e0ef8763a23619"
+sha256 = "b8530628e5a7dfa8692d49beb70a9cea504d85afa60ba32e49243816bc8189b8"
